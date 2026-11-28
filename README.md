@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./banner.png" alt="diagram" width="100%">
+</p>
+
 # Agent-Security-Platform
 
 A local-first security platform for managing security assessments, analyzing MCP configurations and tools, evaluating security policies, and tracking findings and audit events.
