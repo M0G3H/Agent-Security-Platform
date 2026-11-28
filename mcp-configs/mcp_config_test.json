@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "my-server": {
+      "url": "Fill-Here"    #sample: http://192.168.1.100:9000/mcp
+    }
+  }
+}

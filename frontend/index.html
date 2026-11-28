@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>AI Security Platform — Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">ϟ</div>
+        <div><div class="brand-name">AI Security Platform</div><div class="brand-subtitle">Secure AI. Safer Agents.</div></div>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="Dashboard"><span>▦</span>Dashboard</button>
+        <button class="nav-item" data-view="Scans"><span>⌕</span>Scans</button>
+        <button class="nav-item" data-view="Policies"><span>⬡</span>Policies</button>
+        <button class="nav-item" data-view="Data Flow"><span>⌘</span>Data Flow</button>
+        <button class="nav-item" data-view="Tests"><span>⚗</span>Tests</button>
+        <button class="nav-item" data-view="Evidence"><span>▤</span>Evidence</button>
+        <button class="nav-item" data-view="Reports"><span>▥</span>Reports</button>
+        <button class="nav-item" data-view="Settings"><span>⚙</span>Settings</button>
+      </nav>
+      <div class="sidebar-status">
+        <div class="section-label">SYSTEM STATUS</div>
+        <div class="healthy"><i></i> All services healthy</div>
+        <div class="service"><b>✓</b> API (FastAPI)</div>
+        <div class="service"><b>✓</b> OPA</div>
+        <div class="service"><b>✓</b> MCP-Scan <em>demo</em></div>
+        <div class="service"><b>✓</b> PostgreSQL <em>demo</em></div>
+        <div class="service"><b>✓</b> Worker <em>demo</em></div>
+      </div>
+      <div class="version">AI Security Platform v0.1.0<br>Local prototype · Demo data</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark small">ϟ</span> AI Security Platform</div>
+        <div class="offline"><i></i><div><strong>Offline Mode</strong><small>Local interface</small></div></div>
+        <button class="icon-button" id="apiKeyButton" type="button" title="Configure API authentication">🔑</button>
+        <button class="icon-button" id="logoutButton" type="button" title="Log out">↪</button>
+        <button class="icon-button" id="themeHint" title="Local prototype">◐</button>
+        <button class="user-button"><span class="avatar">A</span><span><strong>admin</strong><small>Administrator</small></span><span>⌄</span></button>
+      </header>
+
+      <section class="page-heading">
+        <div><h1 id="pageTitle">Dashboard</h1><p id="pageDescription">Overview of your AI security platform</p></div>
+        <div class="heading-actions"><div class="local-time"><span>▦</span><div><strong id="dateText">Local environment</strong><small>Local time</small></div></div><label class="target-select">Target <select id="targetSelect"><option>demo-mcp.local</option><option>internal-agent.local</option><option>test-environment.local</option></select></label></div>
+      </section>
+
+      <div id="notice" class="notice" role="status">Prototype mode: values below are sample data, not live scan results.</div>
+
+      <section class="stats-grid">
+        <article class="stat-card blue"><div class="stat-icon">⬡</div><div class="stat-content"><span>Total Jobs</span><strong id="totalJobs">24</strong><small class="trend positive">↑ 12% <span>vs. last 7 days</span></small></div></article>
+        <article class="stat-card teal"><div class="stat-icon">✓</div><div class="stat-content"><span>Completed</span><strong id="completedJobs">18</strong><small class="trend positive">↑ 11% <span>vs. last 7 days</span></small></div></article>
+        <article class="stat-card red"><div class="stat-icon">×</div><div class="stat-content"><span>Failed</span><strong id="failedJobs">3</strong><small class="trend negative">↓ 25% <span>vs. last 7 days</span></small></div></article>
+        <article class="stat-card blue"><div class="stat-icon">⟳</div><div class="stat-content"><span>Running</span><strong id="runningJobs">3</strong><small class="trend neutral">→ 0% <span>vs. last 7 days</span></small></div></article>
+      </section>
+
+      <section class="two-column top-panels">
+        <article class="panel activity-panel">
+          <div class="panel-heading"><h2>Job Activity</h2><div class="legend"><span><i class="dot teal-dot"></i>Completed</span><span><i class="dot red-dot"></i>Failed</span><span><i class="dot blue-dot"></i>Running</span></div></div>
+          <div class="chart-wrap"><svg id="activityChart" viewBox="0 0 650 235" role="img" aria-label="Sample job activity chart"></svg></div>
+        </article>
+        <article class="panel recent-panel">
+          <div class="panel-heading"><h2>Recent Activity</h2><button class="text-button" data-view="Reports">View all</button></div>
+          <div class="activity-list">
+            <div class="activity-row"><span class="event-icon success">✓</span><div><strong>Scan completed</strong><p>demo-mcp.local · 2 sample findings</p></div><time>2m ago</time></div>
+            <div class="activity-row"><span class="event-icon danger">⬡</span><div><strong>Policy evaluation</strong><p>Access denied by demo policy</p></div><time>14m ago</time></div>
+            <div class="activity-row"><span class="event-icon purple">⚗</span><div><strong>Test execution</strong><p>Prompt injection test completed</p></div><time>1h ago</time></div>
+            <div class="activity-row"><span class="event-icon blue-bg">▤</span><div><strong>New evidence</strong><p>3 sample files attached to job #24</p></div><time>2h ago</time></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="two-column middle-panels">
+        <article class="panel">
+          <div class="panel-heading"><h2>Recent Scan Results</h2><button class="text-button" data-view="Scans">View all</button></div>
+          <div class="table-scroll"><table><thead><tr><th>ID</th><th>Target</th><th>Type</th><th>Severity</th><th>Status</th><th>Time</th></tr></thead><tbody id="scanRows"></tbody></table></div>
+        </article>
+        <article class="panel vulnerabilities">
+          <div class="panel-heading"><h2>Top Vulnerabilities</h2><button class="text-button" data-view="Scans">View all</button></div>
+          <div id="severityRows"></div>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel compliance-panel">
+          <div class="panel-heading">
+            <h2>Policy Enforcement</h2>
+            <div class="policy-actions">
+              <button id="refreshPoliciesButton" class="text-button" type="button">
+                Refresh
+              </button>
+              <button class="text-button" data-view="Policies" type="button">
+                View all
+              </button>
+            </div>
+          </div>
+
+          <div id="policySummary" class="policy-summary">
+            <p>Loading policy summary...</p>
+          </div>
+
+          <div id="policyEvaluations" class="compliance-content">
+            <p>Loading policy evaluations...</p>
+          </div>
+        </article>
+        <article class="panel system-panel">
+          <div class="panel-heading"><h2>System Overview</h2></div>
+          <div class="system-list">
+            <div><span>⌘</span>API (FastAPI)<b>Running</b></div><div><span>⬡</span>OPA<b>Running</b></div><div><span>⌕</span>MCP-Scan<b class="demo-status">Demo</b></div><div><span>▤</span>PostgreSQL<b class="demo-status">Demo</b></div><div><span>▱</span>Worker(s)<b class="demo-status">Demo</b></div>
+          </div>
+        </article>
+        <article class="panel evidence-panel">
+          <div class="panel-heading"><h2>Latest Evidence</h2><button class="text-button" data-view="Evidence">View all</button></div>
+          <div class="evidence-list"><div><span class="file-icon json">▤</span><strong>scan_result_24.json</strong><small>245 KB</small><time>2m ago</time></div><div><span class="file-icon image">▧</span><strong>evidence_capture.png</strong><small>1.2 MB</small><time>5m ago</time></div><div><span class="file-icon json">▤</span><strong>policy_log_12.json</strong><small>48 KB</small><time>14m ago</time></div><div><span class="file-icon text">≡</span><strong>request_sample.txt</strong><small>12 KB</small><time>1h ago</time></div><div><span class="file-icon pdf">▤</span><strong>report_7.pdf</strong><small>3.4 MB</small><time>2h ago</time></div></div>
+        </article>
+      </section>
+      <footer>AI Security Platform · Local prototype <span>All displayed records are illustrative sample data.</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[Unit]
+Description=AI Security Platform - FastAPI, OPA and Cisco MCP Scanner
+After=network.target
+
+[Service]
+Type=simple
+User=RUN_AS_USER
+Group=RUN_AS_GROUP
+WorkingDirectory=PROJECT_DIRECTORY
+Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="OPA_BIN=OPA_EXECUTABLE"
+Environment="MCP_SCANNER_PYTHON=SCANNER_PYTHON"
+ExecStart=/usr/bin/bash PROJECT_DIRECTORY/scripts/run-platform.sh
+KillMode=control-group
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target
