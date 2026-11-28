@@ -6,6 +6,10 @@ The platform uses **FastAPI, PostgreSQL, Open Policy Agent (OPA), and Cisco AI M
 
 ## Architecture
 
+<p align="center">
+  <img src="./diagram.png" alt="diagram" width="100%">
+</p>
+
 The platform consists of the following components:
 
 | Component | Purpose | Local Address |
